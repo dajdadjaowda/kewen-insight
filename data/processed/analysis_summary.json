@@ -1,0 +1,277 @@
+{
+  "generated_at": "2026-12-24T18:59:43+08:00",
+  "article_count": 34,
+  "word_token_count": 9899,
+  "unique_vocabulary": 4288,
+  "total_chars": 40631,
+  "avg_chars": 1195.0,
+  "median_chars": 710.5,
+  "avg_data_density": 2.19,
+  "date_min": "2025-02-13",
+  "date_max": "2026-12-24",
+  "category_counts": {
+    "人工智能": 10,
+    "航空航天": 6,
+    "消费电子": 5,
+    "机器人与智能制造": 4,
+    "产业政策与经济": 3,
+    "前沿科研": 2,
+    "科技社会": 2,
+    "通信与互联网": 2
+  },
+  "content_type_counts": {
+    "图文报道": 27,
+    "简讯/图片视频": 7
+  },
+  "top_words": [
+    {
+      "word": "AI",
+      "count": 145,
+      "article_count": 17
+    },
+    {
+      "word": "人工智能",
+      "count": 85,
+      "article_count": 12
+    },
+    {
+      "word": "机器人",
+      "count": 55,
+      "article_count": 7
+    },
+    {
+      "word": "脑机接口",
+      "count": 53,
+      "article_count": 3
+    },
+    {
+      "word": "游戏",
+      "count": 50,
+      "article_count": 5
+    },
+    {
+      "word": "智能",
+      "count": 42,
+      "article_count": 11
+    },
+    {
+      "word": "模型",
+      "count": 39,
+      "article_count": 11
+    },
+    {
+      "word": "算力",
+      "count": 39,
+      "article_count": 11
+    },
+    {
+      "word": "大模型",
+      "count": 37,
+      "article_count": 8
+    },
+    {
+      "word": "数据",
+      "count": 36,
+      "article_count": 12
+    },
+    {
+      "word": "人形机器人",
+      "count": 33,
+      "article_count": 5
+    },
+    {
+      "word": "充电宝",
+      "count": 29,
+      "article_count": 1
+    },
+    {
+      "word": "Token",
+      "count": 28,
+      "article_count": 2
+    },
+    {
+      "word": "经济",
+      "count": 27,
+      "article_count": 7
+    },
+    {
+      "word": "标准",
+      "count": 26,
+      "article_count": 8
+    },
+    {
+      "word": "具身智能",
+      "count": 25,
+      "article_count": 5
+    },
+    {
+      "word": "工业",
+      "count": 25,
+      "article_count": 9
+    },
+    {
+      "word": "影像",
+      "count": 25,
+      "article_count": 4
+    },
+    {
+      "word": "WorkBuddy",
+      "count": 24,
+      "article_count": 3
+    },
+    {
+      "word": "政策",
+      "count": 24,
+      "article_count": 5
+    },
+    {
+      "word": "芯片",
+      "count": 22,
+      "article_count": 10
+    },
+    {
+      "word": "第六代",
+      "count": 21,
+      "article_count": 5
+    },
+    {
+      "word": "手机",
+      "count": 20,
+      "article_count": 4
+    },
+    {
+      "word": "灵巧手",
+      "count": 20,
+      "article_count": 1
+    },
+    {
+      "word": "大脑",
+      "count": 18,
+      "article_count": 2
+    },
+    {
+      "word": "网络",
+      "count": 18,
+      "article_count": 8
+    },
+    {
+      "word": "脑机接口技术",
+      "count": 18,
+      "article_count": 1
+    },
+    {
+      "word": "运载火箭",
+      "count": 18,
+      "article_count": 4
+    },
+    {
+      "word": "装配",
+      "count": 17,
+      "article_count": 2
+    },
+    {
+      "word": "市场",
+      "count": 16,
+      "article_count": 8
+    }
+  ],
+  "pearson_correlations": {
+    "title_length": {
+      "title_length": 1.0,
+      "char_count": 0.297,
+      "paragraph_count": 0.198,
+      "sentence_count": 0.308,
+      "number_count": 0.332,
+      "data_density": -0.019,
+      "avg_sentence_length": -0.111,
+      "avg_paragraph_length": 0.245
+    },
+    "char_count": {
+      "title_length": 0.297,
+      "char_count": 1.0,
+      "paragraph_count": 0.911,
+      "sentence_count": 0.98,
+      "number_count": 0.571,
+      "data_density": -0.209,
+      "avg_sentence_length": -0.093,
+      "avg_paragraph_length": 0.182
+    },
+    "paragraph_count": {
+      "title_length": 0.198,
+      "char_count": 0.911,
+      "paragraph_count": 1.0,
+      "sentence_count": 0.904,
+      "number_count": 0.46,
+      "data_density": -0.197,
+      "avg_sentence_length": 0.129,
+      "avg_paragraph_length": -0.152
+    },
+    "sentence_count": {
+      "title_length": 0.308,
+      "char_count": 0.98,
+      "paragraph_count": 0.904,
+      "sentence_count": 1.0,
+      "number_count": 0.538,
+      "data_density": -0.218,
+      "avg_sentence_length": -0.172,
+      "avg_paragraph_length": 0.139
+    },
+    "number_count": {
+      "title_length": 0.332,
+      "char_count": 0.571,
+      "paragraph_count": 0.46,
+      "sentence_count": 0.538,
+      "number_count": 1.0,
+      "data_density": 0.376,
+      "avg_sentence_length": -0.049,
+      "avg_paragraph_length": 0.151
+    },
+    "data_density": {
+      "title_length": -0.019,
+      "char_count": -0.209,
+      "paragraph_count": -0.197,
+      "sentence_count": -0.218,
+      "number_count": 0.376,
+      "data_density": 1.0,
+      "avg_sentence_length": -0.141,
+      "avg_paragraph_length": -0.291
+    },
+    "avg_sentence_length": {
+      "title_length": -0.111,
+      "char_count": -0.093,
+      "paragraph_count": 0.129,
+      "sentence_count": -0.172,
+      "number_count": -0.049,
+      "data_density": -0.141,
+      "avg_sentence_length": 1.0,
+      "avg_paragraph_length": -0.163
+    },
+    "avg_paragraph_length": {
+      "title_length": 0.245,
+      "char_count": 0.182,
+      "paragraph_count": -0.152,
+      "sentence_count": 0.139,
+      "number_count": 0.151,
+      "data_density": -0.291,
+      "avg_sentence_length": -0.163,
+      "avg_paragraph_length": 1.0
+    }
+  },
+  "category_order": [
+    "人工智能",
+    "航空航天",
+    "通信与互联网",
+    "机器人与智能制造",
+    "消费电子",
+    "产业政策与经济",
+    "前沿科研",
+    "科技社会"
+  ],
+  "source": "新华网科技频道",
+  "source_url": "https://www.news.cn/tech/",
+  "notes": [
+    "字符数为去除空白与标点后的中英文、数字有效字符数。",
+    "数据密度=数字/百分比表达次数 ÷ 有效字符数 × 100%。",
+    "分类为依据标题与导语关键词的透明规则，不代表原媒体栏目标签。"
+  ]
+}

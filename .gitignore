@@ -1,0 +1,20 @@
+# Local runtime and caches (never commit the 600 MB virtual environment)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local editor files
+.streamlit/secrets.toml
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Logs and temporary office files
+*.log
+~$*
+*.tmp
