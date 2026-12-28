@@ -1,6 +1,8 @@
 # 科闻洞察 · 科技新闻热点观察平台
 
 > 软件系统开发实训课程项目　｜　主题：科技新闻　｜　数据快照：2026-12-24
+>
+> **🌐 公网访问：https://kewen-insight.streamlit.app**　｜　[GitHub 公开仓库](https://github.com/dajdadjaowda/kewen-insight)
 
 把公开新闻网页串成一条可复现的数据链路：**requests 采集 → chardet / BeautifulSoup 解析 → CSV / JSON / HTML 存档 → 正则清洗与 jieba 分词 → Counter 词频与规则分类 → Streamlit + ECharts / Seaborn / Pyecharts 交互可视化**。
 
@@ -139,23 +141,22 @@ py -3.12 -m venv .venv
 
 > 版本兼容经验：在 2026-12 环境中，最新 Streamlit 1.69 与 streamlit-echarts 0.7.0 的组件清单/资源接口组合运行时出现兼容问题；故项目固定为 **Streamlit 1.58.0 + streamlit-echarts 0.7.0 + Pillow 11.3.0**，并实际通过 Chrome 渲染验证。自托管 ECharts 运行时用于避免演示现场的 CDN/证书波动。`distplot()` 在 Seaborn 0.13.2 已弃用，项目以 `histplot()` 完成等价直方图教学。
 
-## 7. 部署到 Streamlit Community Cloud（待用你的账号发布）
+## 7. Streamlit Community Cloud 公网部署（已完成）
 
-1. 在 GitHub 新建 **Public** 仓库（不要提交 `.venv/`、账号令牌或 `secrets.toml`）；
-2. 在本项目目录设置 Git 提交者并推送（当前已完成本地仓库与提交，远端尚未创建）：
+**公网访问：https://kewen-insight.streamlit.app**  
+**GitHub 仓库：https://github.com/dajdadjaowda/kewen-insight**
 
-   ```powershell
-   git config user.name "你的姓名"
-   git config user.email "你的邮箱"
-   git remote add origin https://github.com/<你的账号>/kewen-insight.git
-   git push -u origin main
-   ```
+实际部署记录（2026-12-28）：
 
-3. 登录 [Streamlit Community Cloud](https://share.streamlit.io/)，选择 **Create app → Deploy from GitHub**；仓库选刚创建的公开仓库，Branch `main`，Main file path `app.py`；
-4. Streamlit Cloud 会按 `requirements.txt` 创建独立 Linux 环境。等待构建完成后测试四个标签页、筛选和下载，复制 `https://<app-name>.streamlit.app` 公开链接；
-5. 把公开链接和 GitHub 仓库地址补入报告封面/答辩 PPT 与 README 顶部，再重新提交一次。
+1. 在 GitHub 账号下创建 Public 仓库 `kewen-insight`，已将本地 `main` 分支的完整提交推送；
+2. 登录 [Streamlit Community Cloud](https://share.streamlit.io/)，完成邮箱验证与 GitHub OAuth 授权；
+3. 选择 **Create app → Deploy a public app from GitHub**：Repository `dajdadjaowda/kewen-insight`，Branch `main`，Main file path `app.py`，Python version 选择 **3.12**；App URL 设置为 `kewen-insight.streamlit.app`；
+4. Streamlit Cloud 按 `requirements.txt` 创建独立 Linux 环境并成功运行；首次打开使用无登录 Cookie 的全新 Chrome 会话进行公网访问验证，页面完整加载，底部统计图正常绘制；
+5. 公网链接已写入 README、报告与答辩 PPT。GitHub 仓库只包含源码、数据与文档，不包含 `.venv`、账号令牌或 `secrets.toml`。
 
-**当前验证边界（不夸大）：** 本机真实 Chrome 运行、交互、截图与测试已通过；因为 GitHub / Streamlit Cloud 需要你的个人账号授权，公网链接尚未发布。`requirements.txt` 已固定并自托管前端运行时，为部署做好准备；云端首次构建的实际耗时/是否要求 Python 3.12 选择需要在平台界面确认。
+复现或迁移到自己的账号时：Fork/新建 Public 仓库并推送代码 → Streamlit Cloud 创建公开 app（branch `main`、main file `app.py`、Python 3.12）→ 平台自动分配 `https://<app-name>.streamlit.app`。Yunamo 自定义域名是可选增强，本项目未使用，也不影响公网访问。
+
+**验证范围：** 本地与公网均可访问；云端为免费社区托管，长时间无人访问后可能自动休眠，首次重新打开需等待唤醒。公网自定义域名未配置，直接使用平台提供的 HTTPS 地址。
 
 ## 8. 已知限制与扩展方向
 
