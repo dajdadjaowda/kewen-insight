@@ -21,3 +21,7 @@ desktop.ini
 
 # Local runtime logs / process id
 logs/
+
+# Local-generated teaching deliverables (submitted separately, not part of code repo)
+reports/
+assets/images/

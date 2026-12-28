@@ -66,13 +66,13 @@ def test_word_frequency_and_summary_are_consistent():
     assert summary["pearson_correlations"]["char_count"]["data_density"] < 0
 
 
-def test_generated_assets_and_screenshots_exist():
-    images = config.IMAGES_DIR / "wordcloud.png"
-    html = config.REPORTS_DIR / "pyecharts_wordcloud.html"
-    assert images.exists() and images.stat().st_size > 100_000
-    assert html.exists() and html.stat().st_size > 1_000_000
-    html_text = html.read_text(encoding="utf-8")
-    assert "echarts.init" in html_text
-    assert "assets.pyecharts.org" not in html_text  # runtime is self-hosted inlined
-    screenshots = list((config.REPORTS_DIR / "screenshots").glob("*.png"))
-    assert len(screenshots) >= 8
+def test_runtime_vendor_assets_exist_and_are_self_hosted():
+    """The code repository must be runnable without local report deliverables."""
+    vendor = config.ASSETS_DIR / "vendor"
+    echarts = vendor / "echarts.min.js"
+    wordcloud_plugin = vendor / "echarts-wordcloud.min.js"
+    assert echarts.exists() and echarts.stat().st_size > 1_000_000
+    assert wordcloud_plugin.exists() and wordcloud_plugin.stat().st_size > 10_000
+    assert "echarts" in echarts.read_text(encoding="utf-8", errors="ignore").lower()
+    # reports/, assets/images/, logs/ and .venv/ are local-only and must not be required.
+    assert "reports/" in (config.ROOT / ".gitignore").read_text(encoding="utf-8")

@@ -6,8 +6,6 @@
 
 把公开新闻网页串成一条可复现的数据链路：**requests 采集 → chardet / BeautifulSoup 解析 → CSV / JSON / HTML 存档 → 正则清洗与 jieba 分词 → Counter 词频与规则分类 → Streamlit + ECharts / Seaborn / Pyecharts 交互可视化**。
 
-![科闻洞察首页](reports/screenshots/01_首页与品牌仪表盘.png)
-
 ## 1. 项目定位
 
 这不是静态展示页面，也不是只会“爬一下”的脚本，而是课程第 1–7 章知识串联后的完整 Web 应用：
@@ -16,7 +14,7 @@
 - **有分析链路**：编码识别、HTML 标签与正文解析、去页脚/署名/模板重复、停用词、自定义词典、分词、词频与文档频、主主题分类、篇幅与数字密度指标；
 - **有完整网站**：四个标签页、筛选/搜索/滑块/排序/下拉选择/下载按钮，所有图表随筛选实时联动；
 - **有工程化**：分层源码、固定依赖版本、15 项自动化测试、真实 Chrome 冒烟测试、Git 提交历史；
-- **有交付材料**：实训报告 Word + PDF、答辩 PPT、真实运行截图、静态词云与可离线打开的 Pyecharts HTML。
+- **仓库保持纯项目代码**：GitHub 仅保留源码、运行必需的数据/前端依赖、测试与说明；实训报告、答辩 PPT、截图等交付材料在本地生成并单独提交，`.gitignore` 已排除 `reports/` 与生成图片。
 
 ## 2. 数据快照
 
@@ -43,11 +41,9 @@
 | 📰 文章库 | 下拉选择报道、分类/日期/指标徽标、摘要、Top 关键词、清洗后正文、可排序原文链接表、CSV 下载 | 数据清洗、分词结果回看、HTML 表格与下载按钮 |
 | 🧭 方法说明 | 五步流程、来源与样本边界、指标口径、分类规则、复现命令、限制与扩展 | 报告“系统设计/测试/总结”的页面化表达 |
 
-交互小部件：日期范围、主题多选、全文/关键词检索、关键词显示数量滑块、文章排序下拉、报道细读下拉、CSV 下载。用“机器人”检索时样本从 34 篇变为 9 篇，KPI、词频、主题分布同步刷新（见 `reports/screenshots/09_交互筛选_机器人.png`）。
+交互小部件：日期范围、主题多选、全文/关键词检索、关键词显示数量滑块、文章排序下拉、报道细读下拉、CSV 下载。用“机器人”检索时样本从 34 篇变为 9 篇，KPI、词频、主题分布同步刷新。
 
 ## 4. 系统架构
-
-![系统总体架构](reports/assets/architecture.png)
 
 ```text
 app.py                       Streamlit 入口、交互控件、页面主题与结果呈现
@@ -66,18 +62,13 @@ data/
   processed/                 news_clean.csv / word_frequency.csv / 类别·日期汇总 / JSON
   stopwords_zh.txt           通用停用词 + 新闻套话 + 本项目语料校准
 assets/
-  images/wordcloud.png       1600×900 静态词云（报告/PPT 用）
-  vendor/                    自托管 ECharts 与 echarts-wordcloud 运行时
+  vendor/                    自托管 ECharts 与 echarts-wordcloud 运行时（网站必需）
 .streamlit/config.toml       仅主题与统计关闭，不绑定云端端口
-reports/
-  screenshots/               9 张真实 Chrome 运行截图
-  assets/architecture.png    系统架构图
-  科技新闻热点观察平台_实训报告.docx / .pdf
-  科闻洞察_项目答辩.pptx
-  pyecharts_wordcloud.html   可离线打开的词云页面（chart.render() 后内嵌运行时）
 requirements.txt             已实测的运行依赖（精确版本）
 requirements-dev.txt         pytest / playwright
 ```
+
+以上是 GitHub 仓库跟踪的代码库结构。`reports/`、`assets/images/`、`logs/`、`.venv/` 均为本地运行或交付生成物，已写入 `.gitignore`，不在公开仓库中。`data/` 与 `assets/vendor/` 虽然包含数据或第三方脚本而非纯 `.py` 文件，但它们是网站运行、离线词云与可复现分析所必需的资源，因此保留。
 
 ## 5. 核心实现说明
 
@@ -152,7 +143,7 @@ py -3.12 -m venv .venv
 2. 登录 [Streamlit Community Cloud](https://share.streamlit.io/)，完成邮箱验证与 GitHub OAuth 授权；
 3. 选择 **Create app → Deploy a public app from GitHub**：Repository `dajdadjaowda/kewen-insight`，Branch `main`，Main file path `app.py`，Python version 选择 **3.12**；App URL 设置为 `kewen-insight.streamlit.app`；
 4. Streamlit Cloud 按 `requirements.txt` 创建独立 Linux 环境并成功运行；首次打开使用无登录 Cookie 的全新 Chrome 会话进行公网访问验证，页面完整加载，底部统计图正常绘制；
-5. 公网链接已写入 README、报告与答辩 PPT。GitHub 仓库只包含源码、数据与文档，不包含 `.venv`、账号令牌或 `secrets.toml`。
+5. 公网链接已写入 README；报告与答辩 PPT 单独提交。GitHub 仓库只保留源码、运行必需数据/前端运行时、测试与说明，不包含 `.venv`、报告、PPT、截图、日志、账号令牌或 `secrets.toml`。
 
 复现或迁移到自己的账号时：Fork/新建 Public 仓库并推送代码 → Streamlit Cloud 创建公开 app（branch `main`、main file `app.py`、Python 3.12）→ 平台自动分配 `https://<app-name>.streamlit.app`。Yunamo 自定义域名是可选增强，本项目未使用，也不影响公网访问。
 
@@ -166,13 +157,16 @@ py -3.12 -m venv .venv
 - 词频受长专访/图集影响，故同时提供文档频与数字密度；未来可加入 TF-IDF、关键词共现网络、命名实体识别、情绪/立场分析；
 - 可加入定时增量采集、正文去重、数据版本化与监控；运行时仍需遵守来源站 robots、版权与频率要求，不规避反爬访问控制。
 
-## 9. 主要交付文件
+## 9. 交付文件说明
+
+以下教学交付物只保留在本地 `reports/` 等目录并单独提交，**不纳入 GitHub 代码仓库**：
 
 - `reports/科技新闻热点观察平台_实训报告.docx` / `.pdf`
 - `reports/科闻洞察_项目答辩.pptx`
 - `reports/screenshots/`（本次真实运行截图）
 - `reports/pyecharts_wordcloud.html`（离线词云）
-- `assets/images/wordcloud.png`、`reports/assets/architecture.png`
-- `data/processed/news_clean.csv`、`word_frequency.csv`、`analysis_summary.json`
+- 本地生成的 `assets/images/wordcloud.png`、`reports/assets/architecture.png`
+
+GitHub 仓库保留的网站运行数据：`data/processed/news_clean.csv`、`word_frequency.csv`、`analysis_summary.json`、分类/日期汇总与 `data/raw` 原始采集数据。
 
 数据与新闻原文版权归原权利人；项目代码、分析脚本、报告与演示文稿为本课程项目成果。
