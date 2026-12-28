@@ -43,7 +43,8 @@ from src.charts import (
 st.set_page_config(
     page_title="科闻洞察 · 科技新闻热点观察平台",
     layout="wide",
-    initial_sidebar_state="expanded",
+    # Desktop opens the filter panel; narrow/mobile screens start with it collapsed.
+    initial_sidebar_state="auto",
 )
 
 
