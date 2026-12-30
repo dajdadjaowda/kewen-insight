@@ -115,7 +115,7 @@ def build_pyecharts_html(frequency: pd.DataFrame) -> Path:
     chart.set_global_opts(
         title_opts=opts.TitleOpts(
             title="科闻洞察 · 科技新闻高频词",
-            subtitle="样本：新华网科技频道 34 篇公开报道 · 字号代表词频",
+            subtitle=f"样本：新华网科技频道 {len(frequency)} 篇公开报道 · 字号代表词频",
             pos_left="center",
             title_textstyle_opts=opts.TextStyleOpts(color="#F8FAFC", font_size=24),
             subtitle_textstyle_opts=opts.TextStyleOpts(color="#94A3B8", font_size=13),

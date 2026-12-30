@@ -8,22 +8,22 @@ from src import config
 
 def test_raw_snapshot_is_complete_and_has_provenance():
     raw = pd.read_csv(config.RAW_CSV, encoding="utf-8-sig", dtype=str, keep_default_na=False)
-    assert len(raw) == 34
+    assert len(raw) == 35
     assert raw["id"].is_unique
     assert raw["url"].str.startswith("https://www.news.cn/tech/").all()
     assert (raw["title"].str.len() > 4).all()
     assert (raw["body"].str.len() > 20).all()
     assert set(raw["published_date"].str.match(r"^\d{4}-\d{2}-\d{2}$")) == {True}
     log = json.loads(config.CRAWL_LOG.read_text(encoding="utf-8"))
-    assert log["success_count"] == 34 and log["failure_count"] == 0
+    assert log["success_count"] == 35 and log["failure_count"] == 0
     assert log["robots_allows_root"] is True
     html_files = list(config.RAW_HTML_DIR.glob("*.html"))
-    assert len(html_files) == 35  # listing + 34 binary article snapshots
+    assert len(html_files) == 36  # listing + 35 binary article snapshots
 
 
 def test_processed_dataset_columns_ranges_and_cleaning():
     clean = pd.read_csv(config.CLEAN_CSV, encoding="utf-8-sig")
-    assert len(clean) == 34
+    assert len(clean) == 35
     required = {
         "title",
         "category",
@@ -47,7 +47,7 @@ def test_processed_dataset_columns_ranges_and_cleaning():
     assert not clean["body"].str.contains("责任编辑").any()
     assert clean["category"].nunique() == 8
     assert clean.loc[clean["char_count"].idxmax(), "char_count"] == 3774
-    assert clean["char_count"].sum() == 40631
+    assert clean["char_count"].sum() == 41428
 
 
 def test_word_frequency_and_summary_are_consistent():
@@ -57,10 +57,10 @@ def test_word_frequency_and_summary_are_consistent():
     assert frequency["count"].is_monotonic_decreasing
     assert int(frequency.iloc[0]["count"]) == 145 and frequency.iloc[0]["word"] == "AI"
     assert int(frequency.iloc[0]["article_count"]) == 17
-    assert summary["article_count"] == 34
+    assert summary["article_count"] == 35
     assert summary["top_words"][0]["word"] == frequency.iloc[0]["word"]
     assert summary["top_words"][0]["count"] == int(frequency.iloc[0]["count"])
-    assert summary["total_chars"] == 40631
+    assert summary["total_chars"] == 41428
     assert summary["category_counts"]["人工智能"] == 10
     assert summary["pearson_correlations"]["char_count"]["sentence_count"] > 0.95
     assert summary["pearson_correlations"]["char_count"]["data_density"] < 0

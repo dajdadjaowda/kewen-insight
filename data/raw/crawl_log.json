@@ -5,9 +5,9 @@
   "robots_url": "https://www.news.cn/robots.txt",
   "robots_http_status": 200,
   "robots_allows_root": true,
-  "crawled_at": "2026-12-24T18:27:41+08:00",
-  "candidate_count": 34,
-  "success_count": 34,
+  "crawled_at": "2026-12-30T09:58:59+08:00",
+  "candidate_count": 35,
+  "success_count": 35,
   "failure_count": 0,
   "failures": [],
   "request_delay_seconds": [
@@ -22,7 +22,7 @@
   "listing_encoding": "utf-8",
   "listing_chardet_confidence": 0.95,
   "article_encodings": {
-    "utf-8": 34
+    "utf-8": 35
   },
   "elapsed_seconds": 36.86,
   "storage": {
@@ -30,5 +30,26 @@
     "json": "data/raw/news_raw.json",
     "binary_html_archive": "data/raw/html/*.html"
   },
-  "notice": "仅采集新华网科技频道公开可见的标题、正文与图片链接；不绕过登录、验证码或访问控制，数据版权归原媒体所有。"
+  "notice": "仅采集新华网科技频道公开可见的标题、正文与图片链接；不绕过登录、验证码或访问控制，数据版权归原媒体所有。",
+  "supplemental_crawl": {
+    "performed_at": "2026-12-30T09:58:59+08:00",
+    "reason": "在保留 2026-12-24 基础快照 34 篇的前提下，从同一公开频道列表补采 1 篇真实报道，将样本扩充至 35 篇。",
+    "base_snapshot_crawled_at": "2026-12-24T18:27:41+08:00",
+    "base_article_count": 34,
+    "listing_url": "https://www.news.cn/tech/",
+    "listing_http_status": 200,
+    "encoding": "utf-8",
+    "encoding_confidence": 0.95,
+    "added": [
+      {
+        "id": "3b32e78d9d714fab80114fb75ccbc221",
+        "title": "中国“赤霄”再突破 助力“人造太阳”高效选材",
+        "url": "https://www.news.cn/tech/20261230/3b32e78d9d714fab80114fb75ccbc221/c.html",
+        "published_date": "2026-12-30",
+        "crawl_time": "2026-12-30T09:58:59+08:00"
+      }
+    ],
+    "http_status": 200,
+    "html_archive": "data/raw/html/3b32e78d9d714fab80114fb75ccbc221.html"
+  }
 }
