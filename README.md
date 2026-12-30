@@ -12,8 +12,8 @@
 
 - **有真实数据**：采集新华网科技频道公开页面，保留采集日志、原始 HTML 字节归档与出处 URL；
 - **有分析链路**：编码识别、HTML 标签与正文解析、去页脚/署名/模板重复、停用词、自定义词典、分词、词频与文档频、主主题分类、篇幅与数字密度指标；
-- **有完整网站**：四个标签页、筛选/搜索/滑块/排序/下拉选择/下载按钮，所有图表随筛选实时联动；
-- **有工程化**：分层源码、固定依赖版本、15 项自动化测试、真实 Chrome 冒烟测试、Git 提交历史；
+- **有完整网站**：五个标签页、筛选/搜索/滑块/排序/下拉选择/下载按钮，所有图表随筛选实时联动；新增“网址速析”，粘贴一篇新华网公开文章网址即可即时抓取正文并提取关键词；
+- **有工程化**：分层源码、固定依赖版本、18 项自动化测试、真实 Chrome 冒烟测试、Git 提交历史；
 - **仓库保持纯项目代码**：GitHub 仅保留源码、运行必需的数据/前端依赖、测试与说明；实训报告、答辩 PPT、截图等交付材料在本地生成并单独提交，`.gitignore` 已排除 `reports/` 与生成图片。
 
 ## 2. 数据快照
@@ -40,6 +40,7 @@
 | 🔬 统计洞察 | 篇幅 `histplot`+KDE、数字表达—篇幅 `regplot`、`pairplot` 成对关系矩阵；原生 `st.line_chart`、`st.dataframe`；Pyecharts WordCloud DARK 主题 | Seaborn 三种图、Streamlit 原生可视化与表格、Pyecharts 主题、`render()`、自托管离线渲染 |
 | 📰 文章库 | 下拉选择报道、分类/日期/指标徽标、摘要、Top 关键词、清洗后正文、可排序原文链接表、CSV 下载 | 数据清洗、分词结果回看、HTML 表格与下载按钮 |
 | 🧭 方法说明 | 五步流程、来源与样本边界、指标口径、分类规则、复现命令、限制与扩展 | 报告“系统设计/测试/总结”的页面化表达 |
+| 🔗 网址速析 | 输入一篇新华网公开文章网址，即抓取标题/正文，显示主题、有效字符、词元数、独立词项、数字密度，并用 ECharts 条形图和表格展示 Top 关键词词频与占比；只读分析，不改变 35 篇样本 | requests、chardet、BeautifulSoup、jieba、Counter、streamlit-echarts |
 
 交互小部件：日期范围、主题多选、全文/关键词检索、关键词显示数量滑块、文章排序下拉、报道细读下拉、CSV 下载。用“机器人”检索时样本从 35 篇变为 9 篇，KPI、词频、主题分布同步刷新。
 
@@ -52,11 +53,12 @@ src/
   crawler.py                 requests 采集、chardet 解码、BeautifulSoup 解析、落盘
   analyzer.py                清洗、jieba、Counter、主题规则、指标、聚合表
   charts.py                  ECharts option 构造、配色、词云展示过滤
+  url_analyzer.py            单篇公开文章网址校验、抓取与关键词提取
 scripts/
   crawl_news.py              采集入口
   analyze_news.py            分析入口
   build_assets.py            静态词云 PNG + Pyecharts render() 离线 HTML
-tests/                       pytest 自动化测试（15 项）
+tests/                       pytest 自动化测试（18 项）
 data/
   raw/                       news_raw.csv / news_raw.json / crawl_log.json / HTML 归档
   processed/                 news_clean.csv / word_frequency.csv / 类别·日期汇总 / JSON
@@ -128,7 +130,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-本次结果：**15 passed**。`tests/test_outputs.py` 的 35 篇、41,428 字符等断言用于固定 2026-12-30 快照；以后重新抓取时网站新闻数量会变化，应同步更新这些快照断言或将其改为范围断言。界面冒烟测试使用本机 Chrome + Playwright：真实打开页面并点击四个标签、检索“机器人”、移动滑块、验证空结果提示，页面异常数为 0，ECharts canvas、Seaborn PNG、Pyecharts iframe canvas 与原生 DataFrame 均可见。
+本次结果：**18 passed**。`tests/test_outputs.py` 的 35 篇、41,428 字符等断言用于固定 2026-12-30 快照；`tests/test_url_analyzer.py` 验证网址白名单、关键词词频排序与空正文错误。界面冒烟测试使用本机 Chrome + Playwright：真实打开页面并点击标签页、检索“机器人”、移动滑块、验证空结果提示，页面异常数为 0，ECharts canvas、Seaborn PNG、Pyecharts iframe canvas 与原生 DataFrame 均可见。网址速析的实测文章：`https://www.news.cn/tech/20261230/3b32e78d9d714fab80114fb75ccbc221/c.html`，提取到 213 个词元、132 个独立词项，Top 关键词为“等离子体”“材料”等。
 
 > 版本兼容经验：在 2026-12 环境中，最新 Streamlit 1.69 与 streamlit-echarts 0.7.0 的组件清单/资源接口组合运行时出现兼容问题；故项目固定为 **Streamlit 1.58.0 + streamlit-echarts 0.7.0 + Pillow 11.3.0**，并实际通过 Chrome 渲染验证。自托管 ECharts 运行时用于避免演示现场的 CDN/证书波动。`distplot()` 在 Seaborn 0.13.2 已弃用，项目以 `histplot()` 完成等价直方图教学。
 

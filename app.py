@@ -39,6 +39,7 @@ from src.charts import (
     monthly_trend_options,
     wordcloud_items,
 )
+from src.url_analyzer import ArticleURLError, analyze_article_url
 
 st.set_page_config(
     page_title="科闻洞察 · 科技新闻热点观察平台",
@@ -211,6 +212,13 @@ def load_data() -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
     summary = json.loads(config.SUMMARY_JSON.read_text(encoding="utf-8"))
     crawl_log = json.loads(config.CRAWL_LOG.read_text(encoding="utf-8"))
     return df, frequency, summary, crawl_log
+
+
+@st.cache_data(show_spinner=False, ttl=1800)
+def inspect_article_url(url: str, top_n: int) -> dict:
+    """Fetch and analyse one URL in memory; never writes to the snapshot files."""
+
+    return analyze_article_url(url, top_n=top_n)
 
 
 def section(kicker: str, title: str, description: str) -> None:
@@ -569,8 +577,8 @@ with kpi_columns[2]:
 with kpi_columns[3]:
     metric_card("覆盖主题", f"{active_topics} 类", f"当前样本最重要主题：{filtered['category'].value_counts().idxmax()}", "#F59E0B")
 
-tab_overview, tab_insight, tab_library, tab_method = st.tabs(
-    ["　📊 总览看板　", "　🔬 统计洞察　", "　📰 文章库　", "　🧭 方法说明　"]
+tab_overview, tab_insight, tab_library, tab_url, tab_method = st.tabs(
+    ["　📊 总览看板　", "　🔬 统计洞察　", "　📰 文章库　", "　🔗 网址速析　", "　🧭 方法说明　"]
 )
 
 
@@ -899,6 +907,114 @@ with tab_method:
         """,
         unsafe_allow_html=True,
     )
+
+
+with tab_url:
+    section(
+        "05 / URL LENS",
+        "输入文章网址，现场提取关键词",
+        "只读分析：粘贴一篇新华网公开文章，系统即时抓取标题和正文，复用 jieba 分词与停用词规则提取关键词；不会写入或改变当前 35 篇样本数据。",
+    )
+    with st.container(border=True):
+        st.markdown(
+            '<div class="card-head"><div class="card-title">🔗 单篇文章速析</div>'
+            '<div class="card-hint">支持 www.news.cn / news.cn 公开文章网址</div></div>',
+            unsafe_allow_html=True,
+        )
+        with st.form("url_keyword_form", clear_on_submit=False):
+            article_url = st.text_input(
+                "文章网址",
+                placeholder="https://www.news.cn/tech/20261230/.../c.html",
+                help="仅支持新华网公开文章页面；示例可复制当前文章库中的任意原文链接。",
+                key="url_keyword_url",
+            )
+            top_n_url = st.slider(
+                "关键词显示数量", min_value=5, max_value=30, value=15, step=1, key="url_keyword_top_n"
+            )
+            submitted_url = st.form_submit_button("🔍 抓取正文并提取关键词", type="primary")
+        if submitted_url:
+            if not article_url.strip():
+                st.warning("请先粘贴一篇新华网公开文章的网址。")
+            else:
+                with st.spinner("正在读取公开文章、清洗正文并分词提取关键词……"):
+                    try:
+                        discovered = inspect_article_url(article_url.strip(), top_n_url)
+                    except ArticleURLError as exc:
+                        st.session_state.pop("url_analysis_result", None)
+                        st.error(str(exc))
+                    except Exception:
+                        st.session_state.pop("url_analysis_result", None)
+                        st.error("这篇文章暂时无法解析，请确认它是新华网公开文章链接，或稍后重试。")
+                    else:
+                        st.session_state["url_analysis_result"] = discovered
+                        st.success(f"关键词提取完成：共识别 {len(discovered['keywords'])} 个关键词；本次分析不写入快照。")
+
+    discovered = st.session_state.get("url_analysis_result")
+    if discovered:
+        st.markdown(
+            f"""
+            <div class="article-hero">
+              <div class="badges">
+                <span class="badge badge-cat" style="background:{CATEGORY_COLORS.get(discovered['category'], '#64748B')};">{escape(discovered['category'])}</span>
+                <span class="badge badge-soft">{escape(discovered['published_date'] or '发布日期未识别')}</span>
+                <span class="badge badge-soft">{escape(discovered['author'] or '作者未识别')}</span>
+              </div>
+              <h2>{escape(discovered['title'])}</h2>
+              <div class="article-meta"><a href="{escape(discovered['url'])}" target="_blank" rel="noopener noreferrer">查看原文 ↗</a></div>
+              <p class="article-summary">{escape(discovered['summary'])}</p>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        kpi_url = st.columns(4, gap="medium")
+        with kpi_url[0]:
+            metric_card("有效字符", f"{int(discovered['char_count']):,}", "清洗后正文规模", "#2563EB")
+        with kpi_url[1]:
+            metric_card("分词词元", f"{int(discovered['token_count']):,}", "jieba 分词并过滤停用词", "#0891B2")
+        with kpi_url[2]:
+            metric_card("独立词项", f"{int(discovered['unique_vocabulary']):,}", "本篇文章的不重复词汇", "#8B5CF6")
+        with kpi_url[3]:
+            metric_card("数字密度", f"{float(discovered['data_density']):.2f}%", "数字表达 ÷ 有效字符", "#F59E0B")
+        st.caption(
+            f"清洗后正文 {int(discovered['paragraph_count'])} 段、{int(discovered['sentence_count'])} 句；"
+            f"数字表达出现 {int(discovered['number_count'])} 次。关键词使用与全站一致的停用词、自定义术语与展示过滤规则。"
+        )
+        keyword_pairs = [(item["keyword"], int(item["count"])) for item in discovered["keywords"]]
+        chart_url_col, table_url_col = st.columns([1.45, 1], gap="medium")
+        with chart_url_col:
+            with st.container(border=True):
+                st.markdown(
+                    '<div class="card-head"><div class="card-title">📊 本篇高频关键词</div>'
+                    '<div class="card-hint">streamlit-echarts · 词频（悬停查看）</div></div>',
+                    unsafe_allow_html=True,
+                )
+                st_echarts(
+                    options=keyword_bar_options(keyword_pairs, top_n=len(keyword_pairs)),
+                    height="460px",
+                    key="url_keyword_bar",
+                )
+        with table_url_col:
+            with st.container(border=True):
+                st.markdown(
+                    '<div class="card-head"><div class="card-title">🧾 关键词明细</div>'
+                    '<div class="card-hint">词频 / 占全篇词元比例</div></div>',
+                    unsafe_allow_html=True,
+                )
+                keyword_table = pd.DataFrame(
+                    [
+                        {"关键词": item["keyword"], "出现次数": int(item["count"]), "占比": float(item["share"])}
+                        for item in discovered["keywords"]
+                    ]
+                )
+                st.dataframe(
+                    keyword_table,
+                    hide_index=True,
+                    width="stretch",
+                    height=460,
+                    column_config={"占比": st.column_config.ProgressColumn("占比（%）", format="%.1f%%", min_value=0.0, max_value=100.0)},
+                )
+        st.caption("说明：这是针对单篇文章的抽取式词频结果，主题标签仍由透明规则给出；分析结果只保存在当前会话中，不写入35篇样本与词频总表。")
+
 
 st.markdown(
     '<div style="text-align:center;color:#94A3B8;font-size:.76rem;padding:28px 0 4px 0;">'
