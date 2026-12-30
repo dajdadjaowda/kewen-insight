@@ -191,8 +191,11 @@ div[data-testid="stVerticalBlock"] > div[style*="border"] { border-radius:18px; 
 st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
 
+DATA_CACHE_REVISION = '2026-12-30-35-articles'
+
+
 @st.cache_data(show_spinner=False)
-def load_data() -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
+def load_data(revision: str) -> tuple[pd.DataFrame, pd.DataFrame, dict, dict]:
     df = pd.read_csv(config.CLEAN_CSV, encoding="utf-8-sig")
     df["published_date"] = pd.to_datetime(df["published_date"], errors="coerce")
     numeric = [
@@ -432,7 +435,7 @@ def render_pyecharts_offline(chart) -> str:
     return rendered
 
 
-clean, global_frequency, overview, crawl_log = load_data()
+clean, global_frequency, overview, crawl_log = load_data("2026-12-30-35-articles")
 all_category_counts = clean["category"].value_counts()
 all_categories = all_category_counts.index.tolist()
 min_date = clean["published_date"].min().date()
